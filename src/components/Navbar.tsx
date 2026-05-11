@@ -25,6 +25,9 @@ export function Navbar() {
               )}
             </Link>
           </Button>
+          <Button variant="ghost" size="sm" asChild>
+            <Link to="/register">Register</Link>
+          </Button>
         </div>
       </div>
     </nav>
