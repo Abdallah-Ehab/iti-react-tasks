@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import type { DummyProduct } from "@/lib/api"
 
 interface ProductCardProps {
@@ -19,9 +18,15 @@ export function ProductCard({ product }: ProductCardProps) {
           className="h-full w-full object-cover transition-transform group-hover:scale-105"
         />
         <div className="absolute right-2 top-2">
-          <Badge variant={inStock ? "success" : "destructive"}>
+          <span
+            className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-semibold ${
+              inStock
+                ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100"
+                : "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-100"
+            }`}
+          >
             {inStock ? "In Stock" : "Out of Stock"}
-          </Badge>
+          </span>
         </div>
       </div>
       <div className="p-4">

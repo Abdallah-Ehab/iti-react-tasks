@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react"
 import { useParams, useNavigate } from "react-router-dom"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import { fetchProduct, type DummyProduct } from "@/lib/api"
 import { useCart } from "@/context/CartContext"
 
@@ -103,7 +102,9 @@ export function ProductDetails() {
           <div className="mt-4 flex items-center gap-4">
             <span className="text-3xl font-bold">${product.price.toFixed(2)}</span>
             {product.discountPercentage > 0 && (
-              <Badge variant="warning">-{product.discountPercentage.toFixed(0)}%</Badge>
+              <span className="inline-flex items-center rounded-md bg-yellow-100 px-2 py-0.5 text-xs font-semibold text-yellow-800 dark:bg-yellow-900 dark:text-yellow-100">
+                -{product.discountPercentage.toFixed(0)}%
+              </span>
             )}
           </div>
 
@@ -114,9 +115,15 @@ export function ProductDetails() {
               </svg>
               {product.rating.toFixed(1)} / 5
             </span>
-            <Badge variant={inStock ? "success" : "destructive"}>
+            <span
+              className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-semibold ${
+                inStock
+                  ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100"
+                  : "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-100"
+              }`}
+            >
               {inStock ? "In Stock" : "Out of Stock"}
-            </Badge>
+            </span>
           </div>
 
           {inStock && (

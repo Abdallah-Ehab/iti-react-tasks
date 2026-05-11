@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react"
-import { useSearchParams } from "react-router-dom"
 import { ProductCard } from "@/components/ProductCard"
 import { Button } from "@/components/ui/button"
 import { fetchProducts, type DummyProduct } from "@/lib/api"
@@ -7,19 +6,18 @@ import { fetchProducts, type DummyProduct } from "@/lib/api"
 const PAGE_SIZE = 10
 
 export function ProductsList() {
-  const [searchParams, setSearchParams] = useSearchParams()
   const [products, setProducts] = useState<DummyProduct[]>([])
   const [total, setTotal] = useState(0)
+  const [page, setPage] = useState(1)
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState("")
+  const [error, setError] = useState<string | null>(null)
 
-  const page = Number(searchParams.get("page")) || 1
   const skip = (page - 1) * PAGE_SIZE
   const totalPages = Math.ceil(total / PAGE_SIZE)
 
   useEffect(() => {
     setLoading(true)
-    setError("")
+    setError(null)
     fetchProducts(PAGE_SIZE, skip)
       .then((data) => {
         setProducts(data.products)
@@ -28,11 +26,6 @@ export function ProductsList() {
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false))
   }, [skip])
-
-  const goToPage = (p: number) => {
-    setSearchParams({ page: String(p) })
-    window.scrollTo({ top: 0, behavior: "smooth" })
-  }
 
   if (error) {
     return (
@@ -74,7 +67,7 @@ export function ProductsList() {
                 variant="outline"
                 size="sm"
                 disabled={page <= 1}
-                onClick={() => goToPage(page - 1)}
+                onClick={() => setPage((p) => p - 1)}
               >
                 Previous
               </Button>
@@ -83,7 +76,7 @@ export function ProductsList() {
                   key={p}
                   variant={p === page ? "default" : "outline"}
                   size="sm"
-                  onClick={() => goToPage(p)}
+                  onClick={() => setPage(p)}
                 >
                   {p}
                 </Button>
@@ -92,7 +85,7 @@ export function ProductsList() {
                 variant="outline"
                 size="sm"
                 disabled={page >= totalPages}
-                onClick={() => goToPage(page + 1)}
+                onClick={() => setPage((p) => p + 1)}
               >
                 Next
               </Button>

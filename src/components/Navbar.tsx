@@ -1,12 +1,6 @@
 import { Link } from "react-router-dom"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import { useCart } from "@/context/CartContext"
-
-const links = [
-  { to: "/", label: "Products" },
-  { to: "/cart", label: "Cart" },
-]
 
 export function Navbar() {
   const { itemCount } = useCart()
@@ -18,18 +12,19 @@ export function Navbar() {
           ShopApp
         </Link>
         <div className="flex items-center gap-1">
-          {links.map((link) => (
-            <Button key={link.to} variant="ghost" size="sm" asChild>
-              <Link to={link.to} className="relative">
-                {link.label}
-                {link.to === "/cart" && itemCount > 0 && (
-                  <Badge className="ml-1 h-5 min-w-5 rounded-full px-1.5 text-[10px]">
-                    {itemCount}
-                  </Badge>
-                )}
-              </Link>
-            </Button>
-          ))}
+          <Button variant="ghost" size="sm" asChild>
+            <Link to="/">Products</Link>
+          </Button>
+          <Button variant="ghost" size="sm" asChild>
+            <Link to="/cart" className="relative">
+              Cart
+              {itemCount > 0 && (
+                <span className="ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] text-primary-foreground">
+                  {itemCount}
+                </span>
+              )}
+            </Link>
+          </Button>
         </div>
       </div>
     </nav>
